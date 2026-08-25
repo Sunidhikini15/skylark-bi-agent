@@ -1,0 +1,5 @@
+{
+  "sector_col": "sector",
+  "value_col": "value",
+  "close_col": "close_date"
+}

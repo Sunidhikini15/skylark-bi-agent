@@ -1,0 +1,17 @@
+{
+  "name": "Skylark BI Agent",
+  "description": "Embedded BI assistant that answers founder questions using monday.com boards.",
+  "short_name": "SkylarkBI",
+  "version": "0.1.0",
+  "author": "Skylark Drones",
++  "type": "iframe",
+  "url": "https://YOUR_HOST/app-embed",
+  "icons": {
+    "48": "https://YOUR_HOST/static/icon48.png"
+  },
+  "permissions": [
+    "boards:read",
+    "items:read"
+  ],
+  "scopes": ["boards:read", "items:read"]
+}

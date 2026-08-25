@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Column Mapping — Monday BI Agent</title>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;margin:24px}
+      .box{border:1px solid #ddd;padding:12px;margin-bottom:12px}
+      label{display:block;margin:6px 0 2px}
+      input, select{width:100%;padding:6px}
+      .samples{font-size:0.9em;color:#333}
+    </style>
+  </head>
+  <body>
+    <h1>Column Mapping</h1>
+
+    {% if error %}
+      <div class="box">Error: {{ error }}</div>
+    {% endif %}
+
+    {% if submitted %}
+      <div class="box">Mapping saved: <pre>{{ mapping|tojson(indent=2) }}</pre></div>
+    {% endif %}
+
+    <form method="post">
+      <div class="box">
+        <h3>Guessed fields</h3>
+        <p>Use these suggestions or enter the exact column id from your monday board.</p>
+
+        <label for="sector_col">Sector column id (guessed: {{ guesses.best_sector }})</label>
+        <input id="sector_col" name="sector_col" value="{{ mapping.sector_col or guesses.best_sector or '' }}" />
+
+        <label for="value_col">Deal value column id (guessed: {{ guesses.money_fields[0] if guesses.money_fields }} )</label>
+        <input id="value_col" name="value_col" value="{{ mapping.value_col or (guesses.money_fields[0] if guesses.money_fields) or '' }}" />
+
+        <label for="close_col">Close date column id (guessed: {{ guesses.date_fields[0] if guesses.date_fields }})</label>
+        <input id="close_col" name="close_col" value="{{ mapping.close_col or (guesses.date_fields[0] if guesses.date_fields) or '' }}" />
+
+        <div style="margin-top:8px"><button type="submit">Save mapping</button></div>
+      </div>
+    </form>
+
+    <div class="box">
+      <h3>Sample values (per column)</h3>
+      {% set sample_list = samples.items()|list %}
+      {% for cid, vals in sample_list[:12] %}
+        <div style="margin-bottom:8px">
+          <strong>{{ cid }}</strong>
+          <div class="samples">{{ vals[:6] }}</div>
+          {% set info = dq.get(cid) if dq else None %}
+          {% if info %}
+            <div style="font-size:0.85em;color:#666">missing={{ info.missing }} / {{ info.total_rows }}, date_ok={{ info.date_parsable_pct }}%, money_ok={{ info.money_parsable_pct }}%</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="box">
+      <h3>Current saved mapping</h3>
+      <pre>{{ mapping|tojson(indent=2) }}</pre>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: skylark-bi-agent
+    env: docker
+    branch: main
+    dockerfilePath: Dockerfile

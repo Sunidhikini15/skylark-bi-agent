@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skylark BI — monday App</title>
+    <style>body{font-family:Arial,Helvetica,sans-serif;margin:12px}textarea{width:100%;height:90px}</style>
+  </head>
+  <body>
+    <h2>Skylark BI (embedded)</h2>
+    <p>Board: <strong>{{ board_id or 'unknown' }}</strong> Item: <strong>{{ item_id or '—' }}</strong></p>
++
++    <form id="qform" method="post" action="/chat">
++      <label for="question">Ask a founder-level question (scoped to this board)</label>
++      <textarea id="question" name="question">How's our pipeline looking for energy this quarter?</textarea>
++      <div style="margin-top:8px"><button type="submit">Ask</button></div>
++    </form>
++
++    <p style="font-size:0.9em;color:#666">This view is intended to be embedded inside monday.com as an iframe app. Configure the monday App to point to `/app-embed` on your deployed host.</p>
+  </body>
+</html>
